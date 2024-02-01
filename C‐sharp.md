@@ -33,7 +33,7 @@ Täydellinen dokumentaatio löytyy: https://learn.microsoft.com/en-us/dotnet/csh
 ## Rakenteelliset tietotyypit
 
 Yksinkertaisia tietotyyppejä käytettäessä muuttujaan saattoi tallentaa yhden arvon kerrallaan. Usein kuitenkin haluttaisiin sijoittaa muuttujaan useampia arvoja. Tällöin puhutaan rakenteellisista tietotyypeistä (structured data type). Tärkein rakenteellinen tietotyyppi on olio. Niiden lisäksi **vektorit** (array) mahdollistavat useamman arvon tallentamisen samaan muuttujaan. Toisin kuin useimmissa tulkkia käyttävissä kielissä, vektorin kaikkien alkioiden (element) on oltava samaa tietotyyppiä. C# on erittäin vahvasti oliokieli, jossa vektorit luodaan samalla `new`-komennolla kuin oliotkin.
-```
+```c#
 // Declare an array of course names and scores
 string[] kurssit;
 int[] arvosanat;
@@ -49,7 +49,7 @@ Console.WriteLine("Jonnen " + kurssit[0] + "-kurssin arvosana oli " + arvosanat[
 arvosanat[2] = 5;
 ```
 Edellisessä esimerkissä käytettiin kahta yksiulotteista vektoria. Vektorissa voi olla useampia ulottuvuuksia. 2-ulotteinen (2 dimensional, 2D) vektori muodostaa taulukon. Seuraavassa esimerkissä on esimerkki kahden rivin (row) ja kolmen sarakkeen (column) taulukosta (table).
-```
+```c#
 // Define and initialize 2D array with 2 rows and 3 columns
 int[,] taulukko = new int[2,3] {{1, 3, 5}, {2, 4, 6}};
 Console.WriteLine("2 rivin kolmannen sarakkeen arvo on " + taulukko[1,2]);
@@ -59,7 +59,7 @@ Huomaa, että vektorien indeksit alkavat aina `0`:sta. Ensimmäinen rivi on siis
 Kääntäjästä johtuen vektoreiden koko määritellään etukäteen, jotta tiedetään kuinka paljon muistia vektoria varten pitää varata. Joskus halutaan käyttää muissa kielissä suosittuja listoja (list). Listat vaativat lisäkirjaston lataamisen ohjelman alkuun: `using System.Collections.Generic;`. Tämä kirjasto tulee yleensä sovelluksen runkoon automaattisesti Visual Studiota käytettäessä. Kirjasto mahdollistaa yleisempien rakenteellisten tietotyyppien muodostamisen.
 
 Listaa käytettäessä voi määritellä listan jäsenten määrän tai antaa sen määräytyä tarpeen mukaan. Jos jäsenten määrän asettaa alun perin liian pieneksi, kääntäjä osaa kuitenkin kasvattaa listan kokoa automaattisesti. Listaan voidaan lisätä ja siitä poistaa jäseniä `List`-luokan metodien avulla:
-```
+```c#
 // Define and initialize an empty list with 3 items
 List<string> kurssiLista = new List<string>(3);
 
@@ -73,7 +73,7 @@ kurssiLista.Remove("Työpaikkaohjaajaksi valmentautuminen");
 kurssiLista.RemoveAt(1);`
 ```
 Toinen merkittävä perinteinen tietorakenne (data structure) on pino (stack). Sen ideana on se, että viimeksi pinoon lisätty arvo saadaan sieltä ensimmäisenä ulos. Tämä on ns. LIFO-rakenne (Last In, First Out). Seuraavassa esimerkissä rakennetaan pino:
-```
+```c#
 // Create a stack for a sandwich
 Stack<string> sampyla = new Stack<string>();
 
@@ -98,7 +98,7 @@ sampyla.pop();
 Console.WriteLine("Päälimmäisenä on " + sampyla.Peek());
 ```
 Silloin, kun halutaan säilyttää alkuperäinen järjestys, käytetään jonoa (queue), joka puolestaan on FIFO-rakenne (First In, First Out).
-```
+```c#
 // Define a new queue
 Queue<string> ruokajono = new Queue<string>();
 
@@ -114,7 +114,7 @@ Console.WriteLine("Ja nyt ruokaa saa " + ruokajono.Dequeue());
 Console.WriteLine("Jonne on jonossa? " + ruokajono.Contains("Jonne"));
 ```
 **Avain-arvo-parit** (key-value pair) eli **sanakirjat** (dictionary) ovat tärkeä osa sovelluskehitystä. Seuraavassa esimerkissä on sanakirja, joka yhdistää kokonaisluvun sitä vastaavaan arvioon mielipiteestä:
-```
+```c#
 Dictionary<int, string> mielipide = new Dictionary<int, string>(){
   {0, "Täysin eri mieltä"},
   {1, "En ota kantaa"},
@@ -130,8 +130,7 @@ Luokat ovat myös rakenteellisia tietotyyppejä, mutta käsittelemme ne erikseen
 
 ## Muuttujat
 Ohjelmistossa olioiden ominaisuudet ja joissain tilanteissa myös muita tietoja tallennetaan muuttujiin. Yksinkertaisemmissa tulkkeihin perustuvissa ohjelmointikielissä muuttuja luodaan sijoituslauseessa määrittelemällä muuttujan nimi ja antamalla sille arvo. Esimerkiksi **Python-kielessä** muuttuja voitaisiin luoda seuraavasti: `sukunimi = "Keckelberg"`. Muuttujan tietotyyppi määrittyy sille annettavan arvon perusteella. Sitä ei erikseen määritellä ja arvo on pakollinen. Kääntäjää käyttävissä kielissä muuttujan tietotyyppi on erikseen määriteltävä, eikä muuttujalle välttämättä heti anneta arvoa. C#-kielessä muuttuja voidaan ensin **esitellä** (declare variable) ja antaa sille arvo (assign value) vasta myöhemmin.
-```
-
+```c#
 // Declare variables
 string sukunimi;
 int ika;
